@@ -19,10 +19,10 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Configurar Gradle 8.7
+      - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: "8.7.3"
+          gradle-version: "8.9"
 
       - name: Aceptar licencias Android SDK
         uses: android-actions/setup-android@v3
