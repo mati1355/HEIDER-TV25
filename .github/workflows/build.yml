@@ -20,7 +20,9 @@ jobs:
           java-version: "17"
 
       - name: Aceptar licencias Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          SDK_DIR="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-/usr/local/lib/android/sdk}}"
+          yes | sdkmanager --sdk_root="$SDK_DIR" --licenses >/dev/null || true
 
       - name: Compilar APK (Celular + Android TV)
         run: |
