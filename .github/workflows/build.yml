@@ -1,0 +1,38 @@
+name: Compilar HEIDER TV APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Configurar Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7.3"
+
+      - name: Aceptar licencias Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Compilar APK (Celular + Android TV)
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Subir APK listo
+        uses: actions/upload-artifact@v4
+        with:
+          name: HEIDER-TV25-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: ignore
