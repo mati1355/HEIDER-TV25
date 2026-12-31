@@ -19,16 +19,17 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Configurar Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "8.9"
-
       - name: Aceptar licencias Android SDK
         uses: android-actions/setup-android@v3
 
       - name: Compilar APK (Celular + Android TV)
-        run: gradle assembleDebug --no-daemon --stacktrace
+        run: |
+          if [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleDebug --no-daemon --stacktrace
+          else
+            gradle assembleDebug --no-daemon --stacktrace
+          fi
 
       - name: Subir APK listo
         uses: actions/upload-artifact@v4
